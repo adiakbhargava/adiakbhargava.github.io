@@ -214,15 +214,50 @@ main p {
     padding-left: 20px;
 }
 
-/* Game canvas slot: hidden until the button mounts the game into it.
-   The canvas keeps its 450x450 backing store and is scaled by CSS, so every
-   gameplay constant stays valid and difficulty is identical on every screen. */
-#game-area {
+/* Overlay shell: the game floats above the page, so opening it never
+   resizes or reflows anything underneath. */
+#game-wrap {
     display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+#game-wrap.open {
+    display: flex;
+}
+
+#game-panel {
+    position: relative;
+}
+
+#game-close {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 2px solid #333;
+    border-radius: 50%;
+    background: #fff;
+    font: bold 20px/1 sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+/* Game canvas slot. The canvas keeps its 450x450 backing store and is scaled
+   by CSS, so every gameplay constant stays valid and difficulty is identical
+   on every screen. */
+#game-area {
     width: min(450px, calc(100vw - 32px));
     aspect-ratio: 1 / 1;
     border: 2px solid #333;
     background: #9ad0ec;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
 }
 
 /* also cap by height so the board fits in landscape on a phone */

@@ -429,6 +429,9 @@
 
         window.addEventListener('keydown', function (e) {
             if (e.code === 'Space' || e.key === ' ') {
+                // closed overlay: leave Space to the page instead of
+                // silently flapping an invisible donkey
+                if (!canvas.getClientRects().length) return;
                 e.preventDefault();   // also stops the page scrolling
                 flap();
             }

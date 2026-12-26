@@ -82,11 +82,31 @@ window.addEventListener('DOMContentLoaded', () => {
     const gameArea = document.getElementById('game-area');
 
     if (pressMeBtn) {
+        const gameWrap = document.getElementById('game-wrap');
+        const gameClose = document.getElementById('game-close');
+
+        const openGame = () => {
+            gameWrap.classList.add('open');
+            FlappyDonkey.mount(gameArea); // no-op after the first open
+        };
+        const closeGame = () => gameWrap.classList.remove('open');
+
         pressMeBtn.addEventListener('click', (e) => {
             e.preventDefault(); // prevents page jump
             pressMeBtn.blur();  // keeps Space from re-triggering the button
 
-            FlappyDonkey.mount(gameArea);
+            openGame();
+        });
+
+        gameClose.addEventListener('click', closeGame);
+
+        // clicking the dimmed area outside the board closes it
+        gameWrap.addEventListener('mousedown', (e) => {
+            if (e.target === gameWrap) closeGame();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeGame();
         });
 
         // iOS won't reliably apply :active to an <a> with no href, so drive
