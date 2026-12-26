@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adi's Webpage</title>
     <link rel = "stylesheet" href="style.css">
+    <link rel="preload" as="image" href="press-me-2.png">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
@@ -12,7 +13,7 @@
         <h1>Adi Bhargava's Website</h1>
     </header>
     <main>
-        <p style="font-size: 28px;" margin-bottom: 0px>I am not a web dev.  Want to know what I do ?</p>
+        <p class="intro">I am not a web dev.  Want to know what I do ?</p>
     </main>
 
     <div class="dashboard-layout"> 
@@ -29,20 +30,14 @@
             </div>
 
             <div class="right-board">
-                <div class="game-ui">
-                    <div id="score-black">Black Captures: 0</div>
-                    <div id="score-white">White Captures: 0</div>
-                    <button id="pass-btn">Pass Turn</button>
-                    <button id="help-btn">Help</button>
-                </div>
-                <div id="game-area" style="width: 450px; height: 450px;"></div>
+                <div id="game-area"></div>
             </div>
         </div>
 
         <div class="bottom-row">
             <div class="donkey-container">
                 <div class="image-wrapper">
-                    <img src="donkey.gif" alt="A donkey." height="275" width="275" style="display: block;">
+                    <img src="donkey.gif" alt="A donkey." height="275" width="275" class="donkey-img">
                     <div id="hitbox"></div>
                 </div>
                 <div class="counter-box">
@@ -51,8 +46,8 @@
             </div>
 
             <div class="speech-bubbles">
-                <img src="speech_bubble_donkey.jpg" height="250" style="object-fit: contain;">
-                <img src="thank.png" alt="Thanks for visiting!" height="250" style="object-fit: contain;">
+                <img src="speech_bubble_donkey.jpg" alt="I love back rubs" height="250" class="bubble">
+                <img src="thank.png" alt="Thanks for visiting!" height="250" class="bubble">
             </div>
         </div>
 
@@ -62,6 +57,7 @@
         <p id="copyright-text"></p>
     </footer>
 
+    <script src="flappy.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
