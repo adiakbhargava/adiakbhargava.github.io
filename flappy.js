@@ -269,7 +269,7 @@
         if (state === READY) {
             // Sits below the hovering donkey so it does not cover it.
             panel(W / 2 - 150, 276, 300, 92);
-            text('Hire Me !!', W / 2, 304, 26);
+            text('Fatty Bird !!', W / 2, 304, 26);
             text(TOUCH ? 'Tap to flap' : 'Space or click to flap', W / 2, 340, 16);
         } else if (state === DEAD) {
             panel(W / 2 - 130, H / 2 - 78, 260, 156);
